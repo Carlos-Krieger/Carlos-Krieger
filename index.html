@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adv. Carlos Krieger - Créditos Trabalhistas e Fiscais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* HEADER/HERO */
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+        
+        .hero-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 30px auto;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .hero-buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #229954;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: #1e3c72;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #ecf0f1;
+            transform: translateY(-2px);
+        }
+        
+        /* SECTIONS */
+        section {
+            padding: 60px 20px;
+        }
+        
+        section h2 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            color: #1e3c72;
+            text-align: center;
+        }
+        
+        section p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .bg-light {
+            background-color: #f8f9fa;
+        }
+        
+        /* PROBLEMA */
+        .problema-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .problema-list {
+            list-style: none;
+        }
+        
+        .problema-list li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.05em;
+        }
+        
+        .problema-list li:before {
+            content: "❌";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+        }
+        
+        /* SOLUÇÃO */
+        .solucao-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .solucao-list {
+            list-style: none;
+        }
+        
+        .solucao-list li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.05em;
+        }
+        
+        .solucao-list li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+        }
+        
+        /* DIFERENCIAIS */
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .diferencial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .diferencial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .diferencial-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .diferencial-card h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        /* SERVIÇOS */
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .servico-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #27ae60;
+        }
+        
+        .servico-card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        /* COMO FUNCIONA */
+        .passos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .passo {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .passo-numero {
+            width: 50px;
+            height: 50px;
+            background: #27ae60;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        
+        .passo h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-item h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        .faq-item p {
+            color: #666;
+        }
+        
+        /* SOBRE */
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .sobre-image {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* DEPOIMENTOS */
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .depoimento {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #27ae60;
+        }
+        
+        .stars {
+            color: #f39c12;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .depoimento p {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .autor {
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        /* CTA FINAL */
+        .cta-final {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .cta-final h2 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .cta-final p {
+            color: #ecf0f1;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+            
+            section h2 {
+                font-size: 1.8em;
+            }
+            
+            .problema-content,
+            .solucao-content,
+            .sobre-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Recupere Seus Créditos Trabalhistas e Fiscais. Adv. Carlos Krieger: 25 anos de experiência, zero intermediários.</h1>
+            <img src="https://via.placeholder.com/200" alt="Adv. Carlos Krieger" class="hero-image">
+            <div class="hero-buttons">
+                <a href="https://wa.me/5551991366400?text=Olá%20Carlos!%20Gostaria%20de%20saber%20mais%20sobre%20como%20recuperar%20meus%20créditos%20trabalhistas%20e%20fiscais." class="btn btn-primary">📱 Conversar no WhatsApp</a>
+                <a href="mailto:carloskcl@hotmail.com?subject=Interesse%20em%20Recuperar%20Créditos%20Trabalhistas" class="btn btn-secondary">✉️ Enviar Email</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>O Problema</h2>
+            <div class="problema-content">
+                <div>
+                    <p>Muitas pessoas e empresas têm créditos trabalhistas e fiscais parados, sem saber como recuperá-los. Os principais obstáculos são:</p>
+                    <ul class="problema-list">
+                        <li>Custos altos com intermediários</li>
+                        <li>Processos burocráticos complexos</li>
+                        <li>Falta de conhecimento sobre direitos</li>
+                        <li>Medo de perder tempo e dinheiro</li>
+                        <li>Desconfiança com profissionais</li>
+                    </ul>
+                </div>
+                <div>
+                    <p><strong>A realidade:</strong> Você pode estar deixando dinheiro na mesa sem nem saber!</p>
+                    <p>Créditos de ITBI, contribuições trabalhistas e impostos pagos indevidamente são direitos que você pode recuperar agora.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUÇÃO -->
+    <section>
+        <div class="container">
+            <h2>A Solução</h2>
+            <div class="solucao-content">
+                <div>
+                    <p>Eu trabalho de forma diferente. Minha proposta é simples, clara e sem risco para você:</p>
+                    <ul class="solucao-list">
+                        <li>Análise gratuita do seu caso</li>
+                        <li>Sem custos antecipados</li>
+                        <li>Você só paga quando ganha</li>
+                        <li>25 anos de experiência comprovada</li>
+                        <li>Atendimento personalizado e exclusivo</li>
+                    </ul>
+                </div>
+                <div>
+                    <p><strong>Como funciona:</strong> Você me entra em contato, eu analiso seu caso gratuitamente, e se houver crédito a recuperar, a gente entra em ação juntos.</p>
+                    <p>Sem intermediários, sem surpresas, sem risco para você. Simples assim.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Por Que Escolher</h2>
+            <div class="diferenciais-grid">
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">⚖️</div>
+                    <h3>25 Anos de Experiência</h3>
+                    <p>Duas décadas e meia resolvendo casos complexos de créditos trabalhistas e fiscais.</p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">🚫</div>
+                    <h3>Zero Intermediários</h3>
+                    <p>Trabalho direto com você. Sem terceiros, sem comissões extras, sem burocracias.</p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">💰</div>
+                    <h3>Sem Antecipado</h3>
+                    <p>Você não paga nada adiantado. Só remunera quando seu crédito é efetivamente recuperado.</p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">🎯</div>
+                    <h3>Análise Gratuita</h3>
+                    <p>Primeira consulta sem custos. Você sabe exatamente quanto pode recuperar antes de decidir.</p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">📞</div>
+                    <h3>Atendimento Exclusivo</h3>
+                    <p>Você é prioridade. Respostas rápidas, orientação clara, suporte do início ao fim.</p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">✅</div>
+                    <h3>Resultados Comprovados</h3>
+                    <p>Histórico sólido de casos resolvidos e clientes satisfeitos ao longo de 25 anos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section>
+        <div class="container">
+            <h2>Serviços</h2>
+            <div class="servicos-grid">
+                <div class="servico-card">
+                    <h3>Créditos Trabalhistas</h3>
+                    <p>Recuperação de verbas trabalhistas não pagas, diferenças salariais, horas extras, FGTS e demais direitos do trabalhador.</p>
+                </div>
+                <div class="servico-card">
+                    <h3>Crédito de ITBI</h3>
+                    <p>Análise e recuperação de valores pagos indevidamente como ITBI em operações imobiliárias. Milhares de reais em potencial crédito.</p>
+                </div>
+                <div class="servico-card">
+                    <h3>Créditos Fiscais</h3>
+                    <p>Recuperação de impostos pagos sem necessidade legal, saldos a recuperar em impostos e contribuições federais e estaduais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Como Funciona</h2>
+            <div class="passos">
+                <div class="passo">
+                    <div class="passo-numero">1</div>
+                    <h3>Contato</h3>
+                    <p>Você me entra em contato via WhatsApp ou email. Simples e direto.</p>
+                </div>
+                <div class="passo">
+                    <div class="passo-numero">2</div>
+                    <h3>Análise Gratuita</h3>
+                    <p>Eu analiso seu caso e te informo quanto você pode recuperar. Sem compromisso.</p>
+                </div>
+                <div class="passo">
+                    <div class="passo-numero">3</div>
+                    <h3>Plano de Ação</h3>
+                    <p>Se houver crédito, definimos a estratégia. Você só segue adiante se tiver certeza.</p>
+                </div>
+                <div class="passo">
+                    <div class="passo-numero">4</div>
+                    <h3>Você Ganha = Eu Ganho</h3>
+                    <p>Eu trabalho para recuperar seu crédito. Você paga apenas quando recebe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+        <div class="container">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq-item">
+                <h3>💬 Como Sei Se Tenho Direito a Crédito?</h3>
+                <p>Qualquer pessoa ou empresa que trabalhou com CLT, foi autônoma com contribuições, comprou imóvel com ITBI ou pagou impostos indevidamente pode ter direito. A forma mais fácil é me contatar para uma análise gratuita.</p>
+            </div>
+            <div class="faq-item">
+                <h3>💰 Quanto Custa Sua Assessoria?</h3>
+                <p>Não há custos antecipados. Você paga apenas quando seu crédito é efetivamente recuperado. Conversamos sobre os detalhes quando há um crédito confirmado.</p>
+            </div>
+            <div class="faq-item">
+                <h3>⏱️ Quanto Tempo Leva?</h3>
+                <p>Depende da complexidade do caso. Casos simples podem levar semanas. Casos mais complexos podem levar meses. Mas você estará sempre informado do progresso.</p>
+            </div>
+            <div class="faq-item">
+                <h3>📱 Como Funciona o Atendimento?</h3>
+                <p>Você me contata via WhatsApp ou email. Respondo rapidamente e agendamos uma conversa se necessário. Atendimento direto, sem intermediários.</p>
+            </div>
+            <div class="faq-item">
+                <h3>💳 O Cash Back ITBI é Seguro?</h3>
+                <p>Totalmente seguro. ITBI é um direito reconhecido por lei. Milhares de pessoas já recuperaram seus valores. Eu ajudo você a recuperar o seu também.</p>
+            </div>
+            <div class="faq-item">
+                <h3>🔒 Meus Dados Estão Seguros?</h3>
+                <p>Sim. Sigilo profissional é sagrado. Todas as informações que você compartilha comigo são confidenciais e protegidas por lei.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Sobre Mim</h2>
+            <div class="sobre-content">
+                <div>
+                    <p><strong>Adv. Carlos Krieger</strong></p>
+                    <p>Trabalho há 25 anos recuperando créditos trabalhistas e fiscais para pessoas e empresas que foram prejudicadas.</p>
+                    <p>Minha especialidade é simplificar processos complexos e entregar resultados sem burocracias desnecessárias.</p>
+                    <p>Acredito que você merece ter seu dinheiro de volta, sem pagar para descobrir se tem direito. Por isso trabalho diferente: análise gratuita e pagamento apenas quando você ganha.</p>
+                    <p><strong>Meu compromisso:</strong> Profissionalismo, transparência e resultados. Sem exceções.</p>
+                </div>
+                <img src="https://via.placeholder.com/400" alt="Adv. Carlos Krieger" class="sobre-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section>
+        <div class="container">
+            <h2>O Que Meus Clientes Dizem</h2>
+            <div class="depoimentos-grid">
+                <div class="depoimento">
+                    <div class="stars">★★★★★</div>
+                    <p>"Pensei que tinha perdido meu dinheiro. Carlos me ajudou a recuperar tudo sem custos antecipados. Muito profissional!"</p>
+                    <p class="autor">- João Silva</p>
+                </div>
+                <div class="depoimento">
+                    <div class="stars">★★★★★</div>
+                    <p>"Após 25 anos de contribuições, não imaginava que podia recuperar algo. Carlos me orientou perfeitamente. Recomendo!"</p>
+                    <p class="autor">- Maria Santos</p>
+                </div>
+                <div class="depoimento">
+                    <div class="stars">★★★★★</div>
+                    <p>"Empresa grande cobrando do meu bolso. Carlos resolveu rápido e sem burocracia. Voltei a confiar em advogados!"</p>
+                    <p class="autor">- Pedro Costa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+        <div class="container">
+            <h2>Pronto Para Recuperar Seus Créditos?</h2>
+            <p>Não pague antecipado. Tenha certeza primeiro. Análise gratuita agora.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5551991366400?text=Olá%20Carlos!%20Gostaria%20de%20saber%20mais%20sobre%20como%20recuperar%20meus%20créditos%20trabalhistas%20e%20fiscais." class="btn btn-primary">📱 Conversar no WhatsApp</a>
+                <a href="mailto:carloskcl@hotmail.com?subject=Interesse%20em%20Recuperar%20Créditos%20Trabalhistas" class="btn btn-secondary">✉️ Enviar Email</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Adv. Carlos Krieger. Todos os direitos reservados. | Créditos Trabalhistas e Fiscais</p>
+    </footer>
+</body>
+</html>
